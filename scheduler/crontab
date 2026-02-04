@@ -1,0 +1,10 @@
+# Lead gen scheduler - runs daily at 6 AM
+# Format: minute hour day month weekday command
+
+# Run sourcer daily at 6:00 AM
+0 6 * * * cd /app && python -m src.sourcer >> /var/log/cron.log 2>&1
+
+# Run scorer daily at 7:00 AM (after sourcer completes)
+0 7 * * * cd /app && python -m src.scorer >> /var/log/cron.log 2>&1
+
+# Empty line required at end

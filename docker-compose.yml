@@ -12,5 +12,19 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
+  scheduler:
+    build:
+      context: .
+      dockerfile: scheduler/Dockerfile
+    depends_on:
+      - db
+    environment:
+      - DATABASE_URL=postgresql://meot:${POSTGRES_PASSWORD:-meotdev}@db:5432/leadgen
+      - YELP_API_KEY=${YELP_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./config.yaml:/app/config.yaml:ro
+
 volumes:
   pgdata:
