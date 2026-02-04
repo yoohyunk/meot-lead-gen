@@ -1,0 +1,43 @@
+# config.yaml
+schedule:
+  sourcer:
+    time: "06:00"
+    locations:
+      - location: "Toronto, ON"
+        categories: ["beautysalons", "gyms", "spas"]
+        radius: "5000"
+      - location: "Mississauga, ON"
+        categories: ["beautysalons", "restaurants"]
+        radius: "5000"
+    overlap_days: 30
+    max_per_run: 300
+  scorer:
+    time: "07:00"
+    batch_size: 100
+
+scoring:
+  thresholds:
+    mql_min: 30
+    high_priority: 80
+  points:
+    no_website: 100
+    no_https: 15
+    not_mobile_friendly: 15
+    slow_load: 10
+    no_contact_form: 20
+    no_email_capture: 20
+    outdated_design: 20
+
+services:
+  - name: "Landing Page"
+    price: 500
+    triggers: ["no_website", "outdated_design"]
+  - name: "Email Collection"
+    price: 500
+    triggers: ["no_email_capture"]
+  - name: "Contact Form"
+    price: 300
+    triggers: ["no_contact_form"]
+  - name: "Full Redesign"
+    price: 1500
+    triggers: ["outdated_design", "not_mobile_friendly"]
