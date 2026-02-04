@@ -228,17 +228,52 @@ non_lead → mql → sql → customer/rejected/inactive
 - **rejected**: Said no
 - **inactive**: No response after follow-ups
 
+## Scheduling (Hybrid Approach)
+
+**Automated daily (via Docker Compose scheduler):**
+- Sourcer runs at 6:00 AM - pulls new businesses from configured locations
+- Scorer runs at 7:00 AM - scores all unscored businesses
+
+**Manual (you run when ready to do outreach):**
+- Converter - creates Gmail drafts and syncs to Sheets
+
+**Why hybrid:**
+- Sourcing and scoring can run unattended - no review needed
+- Converter creates drafts you need to review - running automatically would create stale backlogs
+- You control when to generate outreach based on your capacity
+
+**Configuration:**
+- `config.yaml` defines target locations and categories for automated sourcer runs
+- Scheduler rotates through locations to avoid hitting the same area repeatedly
+
+```yaml
+# Example config.yaml
+schedule:
+  sourcer:
+    time: "06:00"
+    locations:
+      - location: "Toronto, ON"
+        categories: ["beautysalons", "gyms", "spas"]
+        radius: "5km"
+      - location: "Mississauga, ON"
+        categories: ["beautysalons", "restaurants"]
+        radius: "5km"
+    overlap_days: 30  # Don't re-search same location+category within 30 days
+  scorer:
+    time: "07:00"
+```
+
 ## User Workflow
 
-### Running the System
+### Manual Commands
 ```bash
-# 1. Source new businesses
+# Source new businesses (or let scheduler handle it)
 python sourcer.py --location "Toronto, ON" --category "beautysalons" --radius 5km
 
-# 2. Score all unscored businesses
+# Score all unscored businesses (or let scheduler handle it)
 python scorer.py
 
-# 3. Generate outreach for top leads
+# Generate outreach for top leads (always manual)
 python converter.py --limit 20
 ```
 
