@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment
+.env
+credentials.json
+token.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Data
+*.db
+*.sqlite
+
+# Screenshots
+screenshots/
